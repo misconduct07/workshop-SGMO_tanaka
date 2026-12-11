@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ポモドーロタイマー</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/app.css">
+    <script type="module" src="/static/js/app.js"></script>
+  </head>
+  <body>
+    <main class="app-card" aria-labelledby="app-title">
+      <header class="app-header">
+        <h1 id="app-title">ポモドーロタイマー</h1>
+      </header>
+
+      <section class="timer-section" aria-labelledby="phase-status">
+        <p class="phase-status" id="phase-status">作業中</p>
+        <div class="timer-dial">
+          <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="progress-track" cx="110" cy="110" r="90"></circle>
+            <circle
+              class="progress-value"
+              id="progress-value"
+              cx="110"
+              cy="110"
+              r="90"
+              transform="rotate(-90 110 110)"
+            ></circle>
+          </svg>
+          <time class="timer-value" id="timer-display" datetime="PT25M" aria-label="残り25分">25:00</time>
+        </div>
+        <div class="timer-controls" role="group" aria-label="タイマー操作">
+          <button class="button button-primary" id="toggle-button" type="button">開始</button>
+          <button class="button button-secondary" id="reset-button" type="button">リセット</button>
+        </div>
+        <p class="visually-hidden" id="timer-announcement" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="daily-stats" aria-labelledby="stats-title">
+        <h2 id="stats-title">今日の進捗</h2>
+        <dl class="stats-grid">
+          <div class="stat">
+            <dt class="stat-label">完了</dt>
+            <dd class="stat-value" id="completed-count">0</dd>
+          </div>
+          <div class="stat">
+            <dt class="stat-label">集中時間</dt>
+            <dd class="stat-value" id="focus-duration">0分</dd>
+          </div>
+        </dl>
+      </section>
+      <p class="app-notice" id="app-notice" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>
